@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Latihan Perulangan - Daftar Teman</title>
+  </head>
+  <body>
+
+    <h2>Daftar Teman Sekelas</h2> 
+    <ul id="daftar-nama-teman-kelas"> 
+      <!-- Konten akan diisi oleh JavaScript --> 
+    </ul> 
+
+    <script> 
+      // Mengganti isi array dengan minimal 5 nama teman sekelas
+      var temanSekelas = ["Muhammad Raffi Rahmat", "Ahmad Ramadhan", "Rewinur Raihan Naufal Zaki", "Errizal ade ragil khariurnayif", "Muhammad Rozaq hanan"]; 
+      var daftarElement = document.getElementById("daftar-nama-teman-kelas"); 
+      
+      // Melakukan perulangan berdasarkan panjang array temanSekelas
+      for (let i = 0; i < temanSekelas.length; i++) { 
+        daftarElement.innerHTML += "<li>" + temanSekelas[i] + "</li>"; 
+      } 
+    </script>
+
+  </body>
+</html>

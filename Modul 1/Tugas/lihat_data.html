@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Calon Mahasiswa Baru</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <button class="btn-nav-back" title="Kembali Ke Halaman Sebelumnya">
+                    <i class="ri-arrow-left-line"></i>
+                </button>
+                <span class="brand-text">Sekolah Tinggi Teknologi Bontang</span>
+            </div>
+            <ul class="nav-links">
+                <li>
+                    <a href="formulir_pendaftaran.html" id="navPendaftaran">
+                        Pendaftaran
+                    </a>
+                </li>
+                <li>
+                    <a href="lihat_data.html" id="navLihatData" class="active">
+                        Lihat Data
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="wrapper wrapper-dashboard">
+
+        <div class="header-container">
+            <img class="logo-campus" 
+                 src="logo kampus.jpg" 
+                 alt="Logo Sekolah Tinggi Teknologi Bontang">
+            <h1>Daftar Calon Mahasiswa Baru</h1>
+            <p class="subtitle">Data pendaftar Sekolah Tinggi Teknologi Bontang yang tersimpan di sistem lokal (localStorage)</p>
+        </div>
+
+        <div class="dashboard-card">
+            
+            <div class="toolbar">
+                <div class="search-container">
+                    <span class="search-icon"><i class="ri-search-line"></i></span>
+                    <input type="text" 
+                           id="searchInput" 
+                           class="search-input" 
+                           placeholder="Cari nama atau jurusan...">
+                </div>
+                
+                <div class="btn-action-container">
+                    <button id="btnClearAll" class="btn btn-danger">
+                        <i class="ri-delete-bin-fill"></i> Kosongkan Database
+                    </button>
+                    <a href="formulir_pendaftaran.html" class="btn btn-primary">
+                        <i class="ri-book-2-fill"></i> Formulir Baru
+                    </a>
+                </div>
+            </div>
+
+            <div class="table-responsive" id="tableWrapper">
+                <table id="pendaftarTable">
+                    <thead>
+                        <tr>
+                            <th>No.</th>
+                            <th>Nama Lengkap</th>
+                            <th>Email</th>
+                            <th>Jenis Kelamin</th>
+                            <th>Jurusan</th>
+                            <th>Hobi</th>
+                            <th>Alamat</th>
+                            <th>Tanggal Daftar</th>
+                            <th>Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody">
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="empty-state" id="emptyState" style="display: none;">
+                <div class="empty-icon"><i class="ri-file-2-fill"></i></div>
+                <div class="empty-title">Belum Ada Pendaftar</div>
+                <div class="empty-subtitle">Silakan isi formulir terlebih dahulu untuk mendaftarkan mahasiswa baru.</div>
+                <a href="formulir_pendaftaran.html" class="btn btn-primary" style="display: inline-flex;">
+                    Daftar Sekarang
+                </a>
+            </div>
+
+        </div>
+
+        <div class="footer-container">
+            <p>Butuh bantuan? Kunjungi halaman <a class="footer-link" href="https://siakad.stitek.ac.id/" target="_blank" rel="noopener noreferrer">Informasi Kampus</a></p>
+        </div>
+
+    </div>
+</body>
+</html>

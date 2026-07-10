@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toko Elektronik Cepat</title>
+
+<!-- Bootstrap 5 CSS -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.3/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/remixicon/4.3.0/fonts/remixicon.css" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="site-navbar">
+  <div class="container d-flex align-items-center justify-content-between flex-wrap py-3">
+    <a href="#" class="brand d-flex align-items-center text-decoration-none">
+      <i class="ri-store-2-fill brand-icon"></i>
+      <span class="brand-text">Toko Elektronik<span class="brand-accent">Cepat</span></span>
+    </a>
+
+    <nav class="d-none d-lg-flex align-items-center nav-links">
+      <a href="#produk">Kategori <i class="ri-arrow-down-s-line chev"></i></a>
+      <a href="#promo">Promo</a>
+      <a href="#produk">Produk Baru</a>
+      <a href="#pengiriman">Pengiriman</a>
+    </nav>
+
+    <div class="d-flex align-items-center navbar-right">
+      <div class="search-box d-none d-md-flex align-items-center">
+        <input type="text" placeholder="Cari produk">
+        <i class="ri-search-line search-icon"></i>
+      </div>
+      <span id="clock" class="clock-badge d-none d-md-inline-block"></span>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-6">
+        <p class="hero-eyebrow">Toko Gadget &amp; Aksesoris</p>
+        <h1 class="hero-title">Belanja Elektronik,<br>Jadi Lebih Cepat.</h1>
+        <p class="hero-subtitle">
+          Dari headphone, smartwatch, sampai keyboard mekanik — semua kebutuhan
+          gadgetmu ada di sini, dengan harga yang bikin dompet tetap tenang.
+        </p>
+        <a href="#produk" class="btn hero-btn">Lihat Produk</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="container pb-5" id="produk">
+  <div class="row g-4">
+
+    <!-- KOLOM KIRI: DISPLAY UTAMA -->
+    <div class="col-lg-7">
+      <div class="card shadow-sm">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Detail Produk</h5>
+
+          <!-- SLIDESHOW -->
+          <div class="slideshow-wrapper mb-3">
+            <img id="slideImage" src="" alt="Gambar produk">
+            <button id="prevBtn" class="slide-btn" onclick="prevImage()">&#10094;</button>
+            <button id="nextBtn" class="slide-btn" onclick="nextImage()">&#10095;</button>
+            <span id="slideCounter" class="slide-counter"></span>
+          </div>
+
+          <h4 id="productName" class="mb-1"></h4>
+          <p class="price-tag fs-4 mb-0" id="productPrice"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- KOLOM KANAN: DAFTAR PRODUK + FORM PEMESANAN -->
+    <div class="col-lg-5">
+      <div class="card shadow-sm">
+        <div class="card-header bg-white">
+          <h5 class="mb-0">Daftar Produk</h5>
+        </div>
+        <ul id="productList" class="list-group list-group-flush"></ul>
+      </div>
+
+      <!-- FORM PEMESANAN -->
+      <div class="card shadow-sm mt-4">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Form Pemesanan</h5>
+
+          <div id="formAlert" class="alert alert-danger d-none" role="alert"></div>
+
+          <div class="mb-3">
+            <label for="namaPemesan" class="form-label">Nama Pemesan</label>
+            <input type="text" class="form-control" id="namaPemesan" placeholder="Masukkan nama Anda">
+          </div>
+
+          <div class="mb-3">
+            <label for="jumlahPesan" class="form-label">Jumlah Pesan</label>
+            <input type="number" class="form-control" id="jumlahPesan" min="1" placeholder="Contoh: 1">
+          </div>
+
+          <div class="mb-3">
+            <label for="kodePromo" class="form-label">Kode Promo (opsional)</label>
+            <input type="text" class="form-control" id="kodePromo" placeholder="Contoh: DISKON10">
+          </div>
+
+          <button class="btn btn-primary w-100" onclick="prosesPesanan()">Pesan Sekarang</button>
+        </div>
+      </div>
+
+      <!-- OUTPUT / STRUK -->
+      <div id="receiptBox" class="p-3 mt-4 d-none">
+        <h5 class="mb-3">🧾 Struk Pesanan</h5>
+        <div id="receiptContent"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="container py-5">
+    <div class="row g-4">
+
+      <div class="col-lg-4 col-md-6">
+        <a href="#" class="brand d-flex align-items-center text-decoration-none mb-3">
+          <i class="ri-store-2-fill brand-icon"></i>
+          <span class="brand-text">Toko Elektronik <span class="brand-accent">Cepat</span></span>
+        </a>
+        <p class="footer-desc">
+          Belanja gadget dan aksesoris elektronik jadi lebih cepat, mudah, dan terpercaya.
+        </p>
+        <div class="footer-social">
+          <a href="#"><i class="ri-instagram-line"></i></a>
+          <a href="#"><i class="ri-facebook-fill"></i></a>
+          <a href="#"><i class="ri-tiktok-fill"></i></a>
+          <a href="#"><i class="ri-whatsapp-line"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-md-6">
+        <h6 class="footer-title">Belanja</h6>
+        <ul class="footer-links">
+          <li><a href="#produk">Semua Produk</a></li>
+          <li><a href="#promo">Promo</a></li>
+          <li><a href="#produk">Produk Baru</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <h6 class="footer-title">Bantuan</h6>
+        <ul class="footer-links">
+          <li><a href="#pengiriman">Info Pengiriman</a></li>
+          <li><a href="#">Cara Pemesanan</a></li>
+          <li><a href="#">Kebijakan Pengembalian</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-6">
+        <h6 class="footer-title">Kontak Kami</h6>
+        <ul class="footer-contact">
+          <li><i class="ri-map-pin-2-line"></i> Bontang, Kalimantan Timur</li>
+          <li><i class="ri-mail-line"></i>TokoElektronikCepat@gmail.com</li>
+          <li><i class="ri-phone-line"></i> +62 812-3456-7890</li>
+        </ul>
+      </div>
+
+    </div>
+
+    <hr class="footer-divider">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center">
+      <p class="footer-copy mb-0">&copy; 2026 Toko Elektronik Cepat. Semua hak dilindungi.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- JavaScript Custom -->
+<script src="script.js"></script>
+</body>
+</html>

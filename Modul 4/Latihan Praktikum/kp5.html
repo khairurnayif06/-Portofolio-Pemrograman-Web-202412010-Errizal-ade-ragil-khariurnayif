@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Latihan Validasi Form</title>
+    <style>
+      .error { 
+        color: red; 
+        font-size: 0.9em; 
+      }
+    </style>
+  </head>
+  <body>
+
+    <h2>Form Registrasi</h2>
+    <form onsubmit="return validasi()">
+      <!-- Input Nama -->
+      <label for="nama">Nama Lengkap:</label><br>
+      <input type="text" id="nama" name="nama"><br>
+      <small id="nama-error" class="error"></small><br><br>
+
+      <!-- Input Email Baru -->
+      <label for="email">Alamat Email:</label><br>
+      <input type="text" id="email" name="email"><br>
+      <small id="email-error" class="error"></small><br><br>
+      
+      <input type="submit" value="Daftar">
+    </form>
+
+    <script>
+      function validasi() {
+        // Mengambil nilai input
+        var inputNama = document.getElementById("nama").value;
+        var inputEmail = document.getElementById("email").value;
+        
+        // Mengambil elemen tempat menampilkan error
+        var namaError = document.getElementById("nama-error");
+        var emailError = document.getElementById("email-error");
+
+        // Reset pesan error sebelumnya agar bersih setiap kali tombol diklik
+        namaError.innerHTML = "";
+        emailError.innerHTML = "";
+
+        var statusValidasi = true;
+
+        // Validasi Nama
+        if (inputNama == "") {
+          namaError.innerHTML = "Nama tidak boleh kosong!";
+          statusValidasi = false; 
+        }
+
+        // Validasi Email
+        if (inputEmail == "") {
+          emailError.innerHTML = "Email tidak boleh kosong!";
+          statusValidasi = false;
+        }
+
+        // Jika ada salah satu yang kosong, batalkan pengiriman form
+        if (statusValidasi === false) {
+          return false;
+        }
+
+        alert("Registrasi berhasil!");
+        return true;
+      }
+    </script>
+
+  </body>
+</html>

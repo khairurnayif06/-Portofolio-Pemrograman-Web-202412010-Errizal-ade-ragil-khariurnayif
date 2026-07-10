@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Image Slideshow</title>
+  </head>
+  <body>
+
+    <h2>Galeri Gambar</h2> 
+    <img id="slideshow-image" src="" alt="Slideshow" width="500"> 
+    <br><br>
+    
+    <button onclick="gantiGambar(-1)">Previous</button> 
+    <button onclick="gantiGambar(1)">Next</button> 
+  
+    <script> 
+      // Array gambar kini berisi 5 URL gambar (ditambah Gambar 4 & Gambar 5)
+      var gambar = [ 
+        "https://images.pexels.com/photos/414171/pexels-photo-414171.jpeg?w=400&h=250&fit=crop", 
+        "https://images.pexels.com/photos/1103970/pexels-photo-1103970.jpeg?w=400&h=250&fit=crop", 
+        "https://images.pexels.com/photos/34950/pexels-photo.jpg?w=400&h=250&fit=crop",
+        "https://images.pexels.com/photos/572897/pexels-photo-572897.jpeg?w=400&h=250&fit=crop",
+        "https://images.pexels.com/photos/1323550/pexels-photo-1323550.jpeg?w=400&h=250&fit=crop"
+      ]; 
+      
+      var indexGambar = 0; 
+      var imageElement = document.getElementById("slideshow-image"); 
+  
+      function tampilkanGambar() { 
+        imageElement.src = gambar[indexGambar]; 
+      } 
+  
+      function gantiGambar(arah) { 
+        indexGambar += arah; 
+        
+        // Logika otomatis menyesuaikan dengan panjang array baru (gambar.length)
+        if (indexGambar >= gambar.length) { 
+          indexGambar = 0; 
+        } 
+        
+        if (indexGambar < 0) { 
+          indexGambar = gambar.length - 1; 
+        } 
+        
+        tampilkanGambar(); 
+      } 
+  
+      // Tampilkan gambar pertama saat halaman dimuat
+      tampilkanGambar(); 
+    </script>
+
+  </body>
+</html>

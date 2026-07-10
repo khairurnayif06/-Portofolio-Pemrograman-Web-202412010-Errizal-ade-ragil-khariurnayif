@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latihan CSS Flexbox</title>
+    <style>
+        .flex-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            background-color: #f1f3f5;
+            height: 200px;
+            padding: 0 20px;
+            border: 2px dashed #ccc;
+            border-radius: 8px;
+        }
+
+        .flex-item {
+            background-color: #4dabf7;
+            color: white;
+            padding: 20px 40px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            font-size: 18px;
+            border-radius: 4px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flex-container">
+        <div class="flex-item">Item 1</div>
+        <div class="flex-item">Item 2</div>
+        <div class="flex-item">Item 3</div>
+    </div>
+
+</body>
+</html>
